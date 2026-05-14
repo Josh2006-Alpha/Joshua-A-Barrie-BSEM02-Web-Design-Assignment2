@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaloneHealth Bridge — Tablet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0B1F3A;
+    --teal:   #00BFA6;
+    --teal2:  #009E8A;
+    --amber:  #F5A623;
+    --cream:  #F8F5F0;
+    --white:  #FFFFFF;
+    --gray:   #6B7280;
+    --light:  #EDF6F4;
+    --border: #E2E8E6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 768px;
+    margin: 0 auto;
+    /* show a border so it's clear this is 768px layout */
+    box-shadow: 0 0 40px rgba(0,0,0,0.15);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,31,58,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px;
+    height: 64px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--teal), var(--teal2));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700; font-size: 18px; color: white;
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; color: white;
+  }
+  .nav-menu-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: none;
+    color: rgba(255,255,255,0.8);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .nav-menu-btn:hover { background: rgba(255,255,255,0.08); }
+  .nav-menu-btn svg { width: 20px; height: 20px; }
+
+  /* Dropdown */
+  .nav-dropdown {
+    position: absolute; top: 64px; left: 0; right: 0;
+    background: rgba(11,31,58,0.98);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: none; flex-direction: column;
+    padding: 8px 0;
+    z-index: 99;
+  }
+  .nav-dropdown.open { display: flex; }
+  .nav-dropdown a {
+    padding: 14px 28px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.2s;
+  }
+  .nav-dropdown a:hover { color: var(--teal); background: rgba(0,191,166,0.06); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 64px 28px 0;
+    text-align: center;
+    position: relative; overflow: hidden;
+    min-height: 520px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,191,166,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,191,166,0.15);
+    border: 1px solid rgba(0,191,166,0.3);
+    border-radius: 100px;
+    padding: 5px 14px; margin-bottom: 24px;
+    font-size: 11px; font-weight: 600;
+    color: var(--teal); letter-spacing: 1px; text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700; line-height: 1.08;
+    color: white; margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,0.65);
+    line-height: 1.7; margin-bottom: 32px;
+    max-width: 480px; position: relative; z-index: 1;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--teal); color: white;
+    padding: 13px 26px; border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; transition: all 0.25s;
+    box-shadow: 0 8px 24px rgba(0,191,166,0.35);
+    position: relative; z-index: 1;
+    margin-bottom: 48px;
+  }
+  .hero-cta:hover { background: var(--teal2); }
+
+  /* ── CHALLENGE ── */
+  .challenge {
+    background: white;
+    padding: 36px 28px;
+    border-top: 4px solid var(--teal);
+  }
+  .challenge-inner {
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .challenge-icon {
+    width: 60px; height: 60px; flex-shrink: 0;
+    background: var(--light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .challenge-text h2 {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .challenge-stats {
+    font-size: 14px; font-weight: 500; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.6;
+  }
+  .challenge-stats span { color: var(--teal); margin: 0 4px; }
+  .challenge-text p { font-size: 14px; color: var(--gray); }
+
+  /* ── FEATURES ── */
+  .features {
+    background: var(--cream);
+    padding: 56px 28px;
+  }
+  .features-header { margin-bottom: 32px; }
+  .features-header .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .features-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .features-header p { font-size: 14px; color: var(--gray); }
+  .features-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .feat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .feat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(11,31,58,0.10);
+    border-color: rgba(0,191,166,0.3);
+  }
+  .feat-card:hover::before { transform: scaleX(1); }
+  .feat-icon {
+    width: 48px; height: 48px;
+    background: var(--light); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .feat-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .feat-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ── IMPACT ── */
+  .impact {
+    background: var(--navy);
+    padding: 56px 28px;
+    position: relative; overflow: hidden;
+  }
+  .impact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,191,166,0.12) 0%, transparent 60%);
+  }
+  .impact-inner { position: relative; z-index: 1; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .impact-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700;
+    color: white; margin-bottom: 12px;
+  }
+  .impact-inner > p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+  .sdg-tags {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+  }
+  .sdg-tag {
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+  }
+  .sdg-tag:nth-child(1) { background: rgba(0,191,166,0.2); color: var(--teal); border: 1px solid rgba(0,191,166,0.4); }
+  .sdg-tag:nth-child(2) { background: rgba(245,166,35,0.2); color: var(--amber); border: 1px solid rgba(245,166,35,0.4); }
+  .sdg-tag:nth-child(3) { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.2); }
+  .impact-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 20px;
+  }
+  .impact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px; font-weight: 700;
+    color: var(--teal); display: block; line-height: 1; margin-bottom: 4px;
+  }
+  .impact-label { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  /* ── PARTNERS ── */
+  .partners {
+    background: white;
+    padding: 56px 28px;
+    text-align: center;
+  }
+  .partners h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .partners > p { font-size: 14px; color: var(--gray); margin-bottom: 36px; }
+  .partners-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .partner-logo {
+    width: 100px; height: 46px;
+    background: var(--light);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: var(--gray);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 32px 28px;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 28px;
+    list-style: none; margin-bottom: 16px;
+  }
+  .footer-links a {
+    display: flex; align-items: center; gap: 7px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none; font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--teal); }
+  .footer-links svg { width: 15px; height: 15px; }
+  .footer-copy {
+    text-align: center;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">S</div>
+    <span class="nav-name">SaloneHealth Bridge</span>
+  </a>
+  <button class="nav-menu-btn" onclick="toggleMenu()">
+    <svg id="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M3 12h18M3 6h18M3 18h18"/>
+    </svg>
+    Menu
+  </button>
+</nav>
+<div class="nav-dropdown" id="dropdown">
+  <a href="#features">Features</a>
+  <a href="#impact">Impact</a>
+  <a href="#partners">Partners</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Digital Public Good · Sierra Leone</div>
+  <h1>Healthcare for<br><span>Every Village</span></h1>
+  <p class="hero-sub">Connecting remote communities to essential healthcare tools and data.</p>
+  <a href="#features" class="hero-cta">
+    Join the Network
+    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<!-- CHALLENGE -->
+<div class="challenge reveal">
+  <div class="challenge-inner">
+    <div class="challenge-icon">📊</div>
+    <div class="challenge-text">
+      <h2>The Challenge</h2>
+      <div class="challenge-stats">
+        20,000 CHWs <span>|</span> 50% PHUs lack power <span>|</span> 81.2% fragmentation
+      </div>
+      <p>Remote communities cut off from real-time medical support</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-label">Platform Features</div>
+    <h2>Built for the Field</h2>
+    <p>Four core modules designed for low-connectivity environments.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">📋</div>
+      <h3>Offline Patient Records</h3>
+      <p>Secure, offline-first patient data storage and sync.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.1s">
+      <div class="feat-icon">🩺</div>
+      <h3>Clinical Decision Support</h3>
+      <p>Evidence-based guidance for better health outcomes.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.15s">
+      <div class="feat-icon">🚚</div>
+      <h3>Supply Chain Tracking</h3>
+      <p>Real-time tracking of medical supplies and inventory.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.2s">
+      <div class="feat-icon">📈</div>
+      <h3>Disease Reporting</h3>
+      <p>Report and monitor disease outbreaks in real time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <div class="reveal">
+      <div class="section-label">Impact & SDG Alignment</div>
+      <h2>Driving Measurable Change</h2>
+      <p>A certified Digital Public Good aligned with three UN Sustainable Development Goals.</p>
+      <div class="sdg-tags">
+        <span class="sdg-tag">SDG 3 — Good Health</span>
+        <span class="sdg-tag">SDG 10 — Reduced Inequalities</span>
+        <span class="sdg-tag">SDG 17 — Partnerships</span>
+      </div>
+    </div>
+    <div class="impact-cards reveal" style="transition-delay:0.1s">
+      <div class="impact-card">
+        <span class="impact-num">93%</span>
+        <span class="impact-label">Data capture improvement</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">72h</span>
+        <span class="impact-label">Faster outbreak detection</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">4×</span>
+        <span class="impact-label">Supply replenishment speed</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">100%</span>
+        <span class="impact-label">Open source and free</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partners">
+  <div class="section-label reveal">Partners</div>
+  <h2 class="reveal">Our Partners</h2>
+  <p class="reveal">Working with government, NGOs, and international bodies.</p>
+  <div class="partners-logos reveal">
+    <div class="partner-logo">MoHS SL</div>
+    <div class="partner-logo">WHO</div>
+    <div class="partner-logo">UNICEF</div>
+    <div class="partner-logo">USAID</div>
+    <div class="partner-logo">GIZ</div>
+    <div class="partner-logo">DPG Alliance</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <ul class="footer-links">
+    <li>
+      <a href="#">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        Contact
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Documentation
+      </a>
+    </li>
+  </ul>
+  <p class="footer-copy">© 2026 SaloneHealth Bridge · Digital Public Good</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('dropdown').classList.toggle('open');
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
